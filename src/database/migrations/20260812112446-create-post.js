@@ -1,66 +1,52 @@
 "use strict";
 
 module.exports = {
-  async up(
-    queryInterface,
-    Sequelize
-  ) {
-    await queryInterface.createTable(
-      "posts",
-      {
-        id: {
-          allowNull: false,
-          autoIncrement: true,
-          primaryKey: true,
-          type:
-            Sequelize.INTEGER,
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable("posts", {
+      id: {
+        allowNull: false,
+        autoIncrement: true,
+        primaryKey: true,
+        type: Sequelize.INTEGER,
+      },
+
+      user_id: {
+        allowNull: false,
+
+        type: Sequelize.INTEGER,
+
+        references: {
+          model: "users",
+          key: "id",
         },
 
-        user_id: {
-          allowNull: false,
+        onUpdate: "CASCADE",
+        onDelete: "CASCADE",
+      },
 
-          type:
-            Sequelize.INTEGER,
+      title: {
+        allowNull: false,
+        type: Sequelize.STRING,
+      },
 
-          references: {
-            model: "users",
-            key: "id",
-          },
+      content: {
+        allowNull: true,
+        type: Sequelize.TEXT,
+      },
 
-          onUpdate: "CASCADE",
-          onDelete: "CASCADE",
-        },
+      created_at: {
+        allowNull: false,
+        type: Sequelize.DATE,
+      },
 
-        title: {
-          allowNull: false,
-          type:
-            Sequelize.STRING,
-        },
-
-        content: {
-          allowNull: true,
-          type:
-            Sequelize.TEXT,
-        },
-
-        created_at: {
-          allowNull: false,
-          type:
-            Sequelize.DATE,
-        },
-
-        updated_at: {
-          allowNull: false,
-          type:
-            Sequelize.DATE,
-        },
-      }
-    );
+      updated_at: {
+        allowNull: false,
+        type: Sequelize.DATE,
+      },
+    });
   },
 
   async down(queryInterface) {
-    await queryInterface.dropTable(
-      "posts"
-    );
+    await queryInterface.dropTable("posts");
   },
 };

@@ -1,21 +1,10 @@
-const {
-  user: UserModel,
-} = require("../models");
+const { user: UserModel } = require("../models");
 
-const index = async (
-  req,
-  res,
-  next
-) => {
+const index = async (req, res, next) => {
   try {
-    const users =
-      await UserModel.findAll({
-        attributes: [
-          "id",
-          "name",
-          "email",
-        ],
-      });
+    const users = await UserModel.findAll({
+      attributes: ["id", "name", "email"],
+    });
 
     return res.status(200).json({
       message: "Success",

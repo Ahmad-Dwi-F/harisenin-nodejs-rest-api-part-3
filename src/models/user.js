@@ -1,37 +1,27 @@
 "use strict";
 
-const {
-  Model,
-} = require("sequelize");
+const { Model } = require("sequelize");
 
-module.exports = (
-  sequelize,
-  DataTypes
-) => {
+module.exports = (sequelize, DataTypes) => {
   class user extends Model {
     static associate(models) {
-      user.hasMany(
-        models.post,
-        {
-          foreignKey: "user_id",
-          as: "posts",
-        }
-      );
+      user.hasMany(models.post, {
+        foreignKey: "user_id",
+        as: "posts",
+      });
     }
   }
 
   user.init(
     {
       name: {
-        type:
-          DataTypes.STRING,
+        type: DataTypes.STRING,
 
         allowNull: false,
       },
 
       email: {
-        type:
-          DataTypes.STRING,
+        type: DataTypes.STRING,
 
         allowNull: false,
 
@@ -39,8 +29,7 @@ module.exports = (
       },
 
       password: {
-        type:
-          DataTypes.STRING,
+        type: DataTypes.STRING,
 
         allowNull: false,
       },
@@ -54,7 +43,7 @@ module.exports = (
       tableName: "users",
 
       underscored: true,
-    }
+    },
   );
 
   return user;

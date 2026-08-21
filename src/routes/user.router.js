@@ -1,26 +1,9 @@
-const express =
-  require("express");
+const express = require("express");
 
-const {
-  index,
-} = require(
-  "../controllers/user.controller"
-);
+const { index } = require("../controllers/user.controller");
 
-const {
-  verifyToken,
-} = require(
-  "../middlewares/auth"
-);
+const router = express.Router();
 
-const router =
-  express.Router();
+router.get("/", index);
 
-router.get(
-  "/",
-  verifyToken,
-  index
-);
-
-module.exports =
-  router;
+module.exports = router;
